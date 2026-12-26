@@ -5,6 +5,12 @@ All notable changes to **DataExit Kit** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-26
+
+### Added
+- Wired live **Polar.sh** Merchant of Record USD checkout links into `docs/index.html` and `README.md` for **DataExit Solo EU Data Act Kit (`$79` one-time)** and **DataExit Enterprise FinOps (`$199` one-time)** with instant **License Key** + **`dataexit-kit-pro-v1.0.0.zip`** (`88,415 B`, SHA-256 `4c83e8f053d64eb53b7948679ff4556443d05696266b9fe9dab3e319818de192`) & `.sha256` delivery (Art. 29 FinOps playbook, AWS/Azure/GCP billing CSV mapper, executive n8n CFO alert & Art. 25/29 legal notice templates).
+- Added Polar.sh checkout link & zero `pro-pack/` leakage assertions to `tests/workflow-and-docs.test.ts`.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

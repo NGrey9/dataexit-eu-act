@@ -1,6 +1,6 @@
 {
   "name": "@veristack/dataexit-eu-act",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DataExit Kit — Zero-dependency EU Data Act (Regulation (EU) 2023/2854 Art. 23, 25, 29, 30) cloud switching & data egress fee compliance auditor, BigInt cent-exact waiver calculator, Formal Switching Notice generator, CLI, Native MCP Server, n8n workflow, and Zero-Install Browser Workbench.",
   "type": "module",
   "license": "MIT",

@@ -4,6 +4,9 @@
 
 - **Repository:** [https://github.com/NGrey9/dataexit-eu-act](https://github.com/NGrey9/dataexit-eu-act)
 - **Live Zero-Install Browser Workbench (100% Offline Strict CSP):** [https://ngrey9.github.io/dataexit-eu-act/](https://ngrey9.github.io/dataexit-eu-act/)
+- **Live Polar.sh USD Checkout (Instant License Key + `dataexit-kit-pro-v1.0.0.zip` `88,415 B` & `.sha256`):**
+  - **Solo EU Data Act Kit (`$79 USD` one-time):** [https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5](https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5)
+  - **Enterprise FinOps (`$199 USD` one-time):** [https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK](https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK)
 
 **DataExit Kit** is a zero-dependency **TypeScript / Node 24** FinOps & legal-engineering toolkit for auditing cloud/SaaS contracts against **EU Data Act Chapter VI (Articles 23, 25, 26, 28, 29, 30 & 31)** using deterministic **`BigInt` cent-exact arithmetic**, generating formal **Art. 25/29 Switching & Fee-Waiver Notices**, verifying **SHA-256 Data Portability Manifests**, automating monthly billing audits via **n8n**, integrating with AI agents via a **Native MCP Server (`stdio`)**, and running instant client-side audits inside a **Strict-CSP Zero-Install Browser Workbench**.
 
@@ -85,15 +88,17 @@ tsc -p tsconfig.json --noEmit
 
 ---
 
-## Open Core (MIT) & Commercial Kits (Polar.sh MoR)
+## Open Core (MIT) & Commercial Kits (Live Polar.sh USD Checkout)
 
-| Edition | Pricing | Included |
+| Edition | Pricing | Included & Instant Polar.sh Checkout |
 | :--- | :---: | :--- |
 | **MIT Open Core** | **`$0` (MIT)** | `BigInt` Art. 29 engine, CLI verifier, Native MCP Server, n8n workflow template, Zero-Install Browser Workbench ([Live Demo](https://ngrey9.github.io/dataexit-eu-act/)) |
-| **DataExit Solo SaaS Kit** | **`$79` one-time** *(Polar.sh MoR)* | Drop-in Postgres/SQLite/S3 tenant portable exporter, SHA-256 Erasure Attestation Receipt kit, Switching Technical Register templates |
-| **DataExit Enterprise Kit** | **`$199` one-time** *(Polar.sh MoR)* | Multi-tenant agency/org license, AWS/Azure/GCP CUR egress adapters, boardroom printable HTML & CI/CD procurement gates |
+| **DataExit Solo EU Data Act Kit** | **`$79 USD` one-time** *(Polar.sh MoR)* | Instant **License Key** + **`dataexit-kit-pro-v1.0.0.zip`** (`88,415 B`) & **`.sha256`** — Art. 29 FinOps playbook, AWS/Azure/GCP multi-cloud billing CSV-to-JSON mapper, and Art. 25/29 DOCX legal notice templates · [Buy Solo Kit — $79 via Polar.sh](https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5) |
+| **DataExit Enterprise FinOps** | **`$199 USD` one-time** *(Polar.sh MoR)* | Instant organization **License Key** + **`dataexit-kit-pro-v1.0.0.zip`** (`88,415 B`) & **`.sha256`** — unlimited seats, AWS/Azure/GCP billing CSV mapper, executive monthly n8n CFO alert workflow, full Art. 29 FinOps playbook & legal notice templates + VAT/GST invoice · [Buy Enterprise FinOps — $199 via Polar.sh](https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK) |
 
-Need hands-on B2B engineering or commercial licensing before `12 January 2027`? Explore fixed-price EU compliance implementations at **[VeriStack Studio Services](https://ngrey9.github.io/veristack-studio/#services)**.
+> **Commercial Archive Integrity (`dataexit-kit-pro-v1.0.0.zip`):** Paid Pro Pack FinOps playbooks, multi-cloud billing mappers, and legal notice templates are delivered exclusively through Polar.sh File Download Benefit (kept strictly separate from this MIT public repository). Verify your downloaded archive offline against SHA-256 `4c83e8f053d64eb53b7948679ff4556443d05696266b9fe9dab3e319818de192` (`88,415 B`). All Polar.sh purchases include a **14-day money-back guarantee** ([docs/refund.html](./docs/refund.html)).
+
+Need hands-on B2B engineering or fixed-price EU Data Act implementation before `12 January 2027`? Explore fixed-price EU compliance implementations at **[VeriStack Studio Services](https://ngrey9.github.io/veristack-studio/#services)**.
 
 ---
 
