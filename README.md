@@ -1,0 +1,106 @@
+# DataExit Kit — EU Data Act Article 29 Cloud Switching & Zero-Egress Compliance Toolkit
+
+> **Statutory Deadline: `12 January 2027` (`2027-01-12`)** — Under **Regulation (EU) 2023/2854 (EU Data Act), Article 29(1)**, cloud and B2B SaaS providers serving European Union customers are **strictly prohibited from charging switching fees or data egress fees (`0%` allowed)**.
+
+- **Repository:** [https://github.com/NGrey9/dataexit-eu-act](https://github.com/NGrey9/dataexit-eu-act)
+- **Live Zero-Install Browser Workbench (100% Offline Strict CSP):** [https://ngrey9.github.io/dataexit-eu-act/](https://ngrey9.github.io/dataexit-eu-act/)
+
+**DataExit Kit** is a zero-dependency **TypeScript / Node 24** FinOps & legal-engineering toolkit for auditing cloud/SaaS contracts against **EU Data Act Chapter VI (Articles 23, 25, 26, 28, 29, 30 & 31)** using deterministic **`BigInt` cent-exact arithmetic**, generating formal **Art. 25/29 Switching & Fee-Waiver Notices**, verifying **SHA-256 Data Portability Manifests**, automating monthly billing audits via **n8n**, integrating with AI agents via a **Native MCP Server (`stdio`)**, and running instant client-side audits inside a **Strict-CSP Zero-Install Browser Workbench**.
+
+---
+
+## Key Capabilities
+
+- **`BigInt` Cent-Exact Financial Engine (`src/core/data-act-engine.ts`):** Zero IEEE-754 floating-point drift across multi-terabyte/petabyte egress volumes (`EUR` and `USD`), separating **Art. 29(1) post-`2027-01-12` 0% fee ban**, **Art. 29(2)-(4) transitional reduced-cost cap (`<= 2027-01-11`)**, and **Art. 29(6) early termination penalties**.
+- **Full Chapter VI Compliance Matrix (7 Controls, `0–100` Score):**
+  - `Art. 29(1)` / `Art. 29(2)-(4)` — Zero switching & data egress fees (40 pts)
+  - `Art. 25(2)(d)` — Switching initiation notice period `<= 60` calendar days / 2 months (15 pts)
+  - `Art. 25(2)(a)` — Mandatory transitional switching period `<= 30` calendar days (15 pts; up to 210 days only with justified `Art. 25(4)` technical notice)
+  - `Art. 25(2)(g)` — Minimum post-transition data retrieval window `>= 30` calendar days (10 pts)
+  - `Art. 25(2)(h)` — Contractual full erasure guarantee + SHA-256 Deletion Attestation template (5 pts)
+  - `Art. 30(1)-(3)` — Structured open machine-readable export formats (`JSON`, `JSON-LD`, `CSV`, `Parquet`, `SQL`, `Avro`, `ORC`, `S3-compatible`, `OCI`) & open switching interfaces (10 pts)
+  - `Art. 26 & Art. 28` — Published online switching technical register (5 pts)
+- **CLI Verifier (`src/cli.ts`):** CI/CD-ready exit codes (`0` = `COMPLIANT`, `2` = `ART29-VIOLATION` / Chapter VI breach, `1` = `ERROR`), exporting `json`, `md`, `notice`, or XSS-proof printable `html`.
+- **Native MCP Server (`src/mcp-server.ts`):** Pure `stdio` JSON-RPC 2.0 server (NDJSON & Content-Length framing, zero dependencies) exposing 3 tools:
+  1. `dataexit_audit_contract`
+  2. `dataexit_calculate_egress_savings`
+  3. `dataexit_generate_switching_notice`
+- **Direct-Import n8n Workflow (`workflows/n8n-dataexit-audit-workflow.json`):** Monthly Schedule + POST Webhook FinOps pipeline that evaluates egress billing with `BigInt` math and auto-generates Art. 25/29 fee-waiver letters on non-compliance (`HTTP 422`).
+- **Zero-Install Interactive Browser Workbench (`docs/`):** Hosted at [https://ngrey9.github.io/dataexit-eu-act/](https://ngrey9.github.io/dataexit-eu-act/) — 100% client-side, Strict CSP (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';`), 3 interactive enterprise presets, direct `.md` / `.json` / `.html` downloads, and zero external CDNs.
+
+---
+
+## Quickstart (Node 24 · Zero Dependencies)
+
+Requires **Node.js `>= 24.0.0`** (runs native TypeScript directly with zero `npm install` needed).
+
+### 1. Audit a Cloud Contract via CLI
+
+```bash
+# Audit Legacy Hyperscaler Lock-In (120 TB @ €0.09/GB = €10,800.00 illegal egress post-2027-01-12) -> exit code 2
+node src/cli.ts audit fixtures/preset-hyperscaler-lockin.json --date 2027-01-12 --format json
+
+# Generate Formal EU Data Act Art. 25/29 Switching & Fee-Waiver Notice (.md)
+node src/cli.ts audit fixtures/preset-hyperscaler-lockin.json --date 2027-01-12 --format notice --out switching-notice.md
+
+# Audit EU B2B SaaS Vendor (Missing Art. 30 Open Export + 60-day Transition Breach) -> exit code 2
+node src/cli.ts audit fixtures/preset-eu-saas-audit.json --date 2027-01-12 --format md
+
+# Audit Art. 29 Compliant Zero-Egress Contract (100/100 PASS) -> exit code 0
+node src/cli.ts audit fixtures/preset-art29-compliant.json --date 2027-01-12 --format json
+```
+
+### 2. Connect Native MCP Server (Claude Desktop / Cursor / Windsurf)
+
+```json
+{
+  "mcpServers": {
+    "dataexit-eu-act": {
+      "command": "node",
+      "args": ["src/mcp-server.ts"]
+    }
+  }
+}
+```
+
+### 3. Import n8n Monthly Cloud Egress Workflow
+
+Import `workflows/n8n-dataexit-audit-workflow.json` into n8n (**Workflows → Import from File**). Trigger monthly on the 1st at 08:00 UTC or via `POST /webhook/dataexit-art29-egress-audit`.
+
+### 4. Run Automated Verification Suite
+
+```bash
+# Run full unit, CLI, MCP E2E, n8n workflow, docs CSP, and Playwright Chromium Subpath Audit
+npm test
+
+# Run Node unit & E2E tests only
+npm run test:unit
+
+# Run Playwright Chromium Subpath Audit (/dataexit-eu-act/, 1440x900 + 390x844 + XSS probe)
+npm run test:browser
+
+# Run strict TypeScript typecheck (requires TypeScript + @types/node)
+tsc -p tsconfig.json --noEmit
+```
+
+---
+
+## Open Core (MIT) & Commercial Kits (Polar.sh MoR)
+
+| Edition | Pricing | Included |
+| :--- | :---: | :--- |
+| **MIT Open Core** | **`$0` (MIT)** | `BigInt` Art. 29 engine, CLI verifier, Native MCP Server, n8n workflow template, Zero-Install Browser Workbench ([Live Demo](https://ngrey9.github.io/dataexit-eu-act/)) |
+| **DataExit Solo SaaS Kit** | **`$79` one-time** *(Polar.sh MoR)* | Drop-in Postgres/SQLite/S3 tenant portable exporter, SHA-256 Erasure Attestation Receipt kit, Switching Technical Register templates |
+| **DataExit Enterprise Kit** | **`$199` one-time** *(Polar.sh MoR)* | Multi-tenant agency/org license, AWS/Azure/GCP CUR egress adapters, boardroom printable HTML & CI/CD procurement gates |
+
+Need hands-on B2B engineering or commercial licensing before `12 January 2027`? Explore fixed-price EU compliance implementations at **[VeriStack Studio Services](https://ngrey9.github.io/veristack-studio/#services)**.
+
+---
+
+## Governance, Legal & License
+
+- **Governance:** [Security Policy](./SECURITY.md) · [Contributing](./CONTRIBUTING.md) · [Changelog](./CHANGELOG.md)
+- **Legal & Privacy:** [Privacy Policy](./docs/privacy.html) · [Terms of Service](./docs/terms.html) · [14-Day Refund Policy](./docs/refund.html)
+- **License:** Released under the [MIT License](./LICENSE) © 2026 Nguyen Thanh Nhan / VeriStack Studio (NGrey9).
+
+*DataExit Kit provides deterministic FinOps calculations and technical compliance templates under Regulation (EU) 2023/2854; it does not constitute formal legal advice. Review formal legal notices with qualified EU counsel prior to service.*

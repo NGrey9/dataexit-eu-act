@@ -1,0 +1,40 @@
+{
+  "contractId": "EU-COMPLIANT-ZERO-2027-100",
+  "customerName": "Helvetia CleanGrid AG (EU Ops)",
+  "customerEntityCountry": "NL",
+  "providerName": "Sovereign OpenCloud EU",
+  "providerType": "PaaS",
+  "serviceRegion": "eu-west-1",
+  "currency": "EUR",
+  "switchingDate": "2027-01-12",
+  "egressVolumeTb": "120",
+  "egressRatePerGb": "0.00",
+  "flatSwitchingFee": "0.00",
+  "disclosedDirectCost": "0.00",
+  "feeTransparencyPublished": true,
+  "noticePeriodDays": 30,
+  "transitionPeriodDays": 15,
+  "dataRetrievalPeriodDays": 45,
+  "erasureGuarantee": true,
+  "openExportFormats": ["json-ld", "parquet", "csv", "sql"],
+  "openInterfacesAvailable": true,
+  "hasOnlineSwitchingRegister": true,
+  "onlineSwitchingRegisterUrl": "https://sovereign-opencloud.eu/data-act-register",
+  "notes": "Art. 29(1) zero-egress switching addendum verified with open JSON-LD/Parquet export and SHA-256 deletion receipt.",
+  "portableDatasets": [
+    {
+      "name": "grid-timeseries-parquet",
+      "engine": "S3-Compatible Object Store",
+      "estimatedGb": "100000",
+      "exportFormat": "parquet",
+      "containsPersonalData": false
+    },
+    {
+      "name": "billing-tenant-jsonld",
+      "engine": "PostgreSQL 17",
+      "estimatedGb": "20000",
+      "exportFormat": "json-ld",
+      "containsPersonalData": true
+    }
+  ]
+}

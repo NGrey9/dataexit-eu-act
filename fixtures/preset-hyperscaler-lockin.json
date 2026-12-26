@@ -1,0 +1,40 @@
+{
+  "contractId": "EU-HYPERSCALER-2027-001",
+  "customerName": "Nordwerk Industrial Analytics GmbH",
+  "customerEntityCountry": "DE",
+  "providerName": "Legacy Hyperscaler Cloud EU (IaaS)",
+  "providerType": "IaaS",
+  "serviceRegion": "eu-central-1",
+  "currency": "EUR",
+  "switchingDate": "2027-01-12",
+  "egressVolumeTb": "120",
+  "egressRatePerGb": "0.09",
+  "flatSwitchingFee": "0.00",
+  "disclosedDirectCost": "1200.00",
+  "feeTransparencyPublished": true,
+  "noticePeriodDays": 90,
+  "transitionPeriodDays": 45,
+  "dataRetrievalPeriodDays": 14,
+  "erasureGuarantee": false,
+  "openExportFormats": ["csv"],
+  "openInterfacesAvailable": true,
+  "hasOnlineSwitchingRegister": true,
+  "onlineSwitchingRegisterUrl": "https://cloud.provider-register.eu/switching-docs",
+  "notes": "120 TB object + analytics egress billed at EUR 0.09/GB with 90-day contractual lock-in notice.",
+  "portableDatasets": [
+    {
+      "name": "telemetry-lake-s3",
+      "engine": "Object Storage (S3)",
+      "estimatedGb": "95000",
+      "exportFormat": "parquet",
+      "containsPersonalData": false
+    },
+    {
+      "name": "erp-postgres-cluster",
+      "engine": "PostgreSQL 16",
+      "estimatedGb": "25000",
+      "exportFormat": "csv",
+      "containsPersonalData": true
+    }
+  ]
+}

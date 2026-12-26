@@ -1,0 +1,22 @@
+# Dependencies & caches
+node_modules/
+dist/
+build/
+coverage/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Environment & local secrets
+.env
+.env.*
+
+# Generated outputs & temporary files
+.tmp/
+tmp/
+switching-notice*.md
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

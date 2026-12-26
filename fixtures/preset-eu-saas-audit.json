@@ -1,0 +1,31 @@
+{
+  "contractId": "EU-SAAS-VENDOR-2027-042",
+  "customerName": "Aurelia Logistics SAS",
+  "customerEntityCountry": "FR",
+  "providerName": "Proprietary FleetCRM SaaS EU",
+  "providerType": "SaaS",
+  "serviceRegion": "eu-west-3",
+  "currency": "EUR",
+  "switchingDate": "2027-01-12",
+  "egressVolumeTb": "18",
+  "egressRatePerGb": "0.05",
+  "flatSwitchingFee": "1550.00",
+  "feeTransparencyPublished": false,
+  "noticePeriodDays": 45,
+  "transitionPeriodDays": 60,
+  "dataRetrievalPeriodDays": 14,
+  "erasureGuarantee": false,
+  "openExportFormats": ["proprietary-pdf"],
+  "openInterfacesAvailable": false,
+  "hasOnlineSwitchingRegister": false,
+  "notes": "Vendor blocks bulk open export (PDF-only), enforces 60-day transition SLA, and adds EUR 1,550 admin export fee.",
+  "portableDatasets": [
+    {
+      "name": "crm-tenant-records",
+      "engine": "Multi-Tenant SaaS DB",
+      "estimatedGb": "18000",
+      "exportFormat": "proprietary-pdf",
+      "containsPersonalData": true
+    }
+  ]
+}

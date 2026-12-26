@@ -1,0 +1,55 @@
+{
+  "name": "@veristack/dataexit-eu-act",
+  "version": "1.0.0",
+  "description": "DataExit Kit — Zero-dependency EU Data Act (Regulation (EU) 2023/2854 Art. 23, 25, 29, 30) cloud switching & data egress fee compliance auditor, BigInt cent-exact waiver calculator, Formal Switching Notice generator, CLI, Native MCP Server, n8n workflow, and Zero-Install Browser Workbench.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Nguyen Thanh Nhan / VeriStack Studio (NGrey9)",
+    "email": "nguyennhanqng123@gmail.com",
+    "url": "https://ngrey9.github.io/veristack-studio/"
+  },
+  "homepage": "https://ngrey9.github.io/dataexit-eu-act/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/dataexit-eu-act.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/dataexit-eu-act/issues"
+  },
+  "keywords": [
+    "eu-data-act",
+    "article-29",
+    "cloud-egress",
+    "switching-fees",
+    "data-portability",
+    "finops",
+    "compliance",
+    "mcp-server",
+    "n8n",
+    "bigint",
+    "veristack"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./engine": "./src/core/data-act-engine.ts",
+    "./cli": "./src/cli.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "bin": {
+    "dataexit": "./src/cli.ts"
+  },
+  "scripts": {
+    "audit": "node src/cli.ts audit",
+    "mcp": "node src/mcp-server.ts",
+    "test:unit": "node --test tests/data-act-engine.test.ts tests/cli.test.ts tests/mcp-server.test.ts tests/workflow-and-docs.test.ts",
+    "test:browser": "python tests/playwright-docs-audit.py",
+    "test": "node --test tests/data-act-engine.test.ts tests/cli.test.ts tests/mcp-server.test.ts tests/workflow-and-docs.test.ts tests/playwright-audit.test.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>DataExit Kit — EU Data Act Art. 29 Zero-Egress Switching Auditor</title>
+  <meta name="description" content="Zero-install, 100% client-side EU Data Act (Regulation (EU) 2023/2854 Art. 23, 25, 29, 30) cloud switching & egress fee auditor with BigInt cent-exact waiver math and Formal Switching Notice generator.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">DE</span>
+        <span>
+          DataExit Kit
+          <span class="brand-sub">EU Data Act Art. 29 · VeriStack Studio</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#workbench">Workbench</a></li>
+          <li><a href="#cli-mcp">CLI · MCP · n8n</a></li>
+          <li><a href="#licensing">MIT &amp; Kits</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Enterprise Implementation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">EU Data Act Statutory Cliff · 12 January 2027 · Art. 29(1) 0% Switching &amp; Egress Fee Ban</span>
+        <h1>Audit Illegal Cloud Egress Fees &amp; Generate EU Data Act Art. 29 Waiver Notices in 60 Seconds</h1>
+        <p class="hero-lead">
+          From <strong>12 January 2027</strong>, Regulation (EU) 2023/2854 <strong>Article 29(1)</strong> prohibits cloud and B2B SaaS providers
+          in the EU from charging switching or data egress fees. Run exact <strong>BigInt cent-precision</strong> contract audits 100% locally in
+          your browser — zero server uploads, zero CDNs, zero telemetry.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#workbench">Launch Browser Workbench</a>
+          <a class="btn btn-secondary" href="#cli-mcp">CLI, MCP Server &amp; n8n Workflow</a>
+          <a class="btn btn-amber" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Book B2B Data Act Audit (VeriStack Studio)</a>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <div class="trust-val mono tabular">2027-01-12</div>
+            <div class="trust-lbl">Art. 29(1) Absolute 0% Egress Ban</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">BigInt Cent-Exact</div>
+            <div class="trust-lbl">Zero IEEE-754 floating-point drift</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">100% Offline CSP</div>
+            <div class="trust-lbl">connect-src 'none' · zero data exfil</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-val">CLI + MCP + n8n</div>
+            <div class="trust-lbl">Node 24 zero-dependency runtime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive EU Data Act Art. 23–30 FinOps &amp; Legal Workbench</h2>
+          <p>
+            Select a real-world enterprise scenario below or enter your cloud egress volume, billing rates, and switching SLA clauses to compute
+            reclaimable Art. 29 waivers and export signed-hash notices.
+          </p>
+        </div>
+
+        <div class="preset-grid" role="group" aria-label="Audit Scenarios">
+          <button type="button" class="preset-btn is-active" id="preset-hyperscaler" data-preset="legacy-hyperscaler-lockin">
+            <span class="preset-tag tag-crit">Preset A · CRITICAL Art. 29(1)</span>
+            <span class="preset-title">Legacy Hyperscaler Lock-In</span>
+            <span class="preset-meta">120 TB Egress · €0.09/GB · 90-day Notice → €10,800.00 Illegal Switching Fee post-12/01/2027</span>
+          </button>
+
+          <button type="button" class="preset-btn" id="preset-saas" data-preset="eu-b2b-saas-audit">
+            <span class="preset-tag tag-high">Preset B · Art. 30 + Art. 25 Breach</span>
+            <span class="preset-title">EU B2B SaaS Vendor Audit</span>
+            <span class="preset-meta">Missing Art. 30 Open Export + 60-day Transition Breach + €2,450.00 Egress/Admin Fee</span>
+          </button>
+
+          <button type="button" class="preset-btn" id="preset-compliant" data-preset="art29-compliant-zero-egress">
+            <span class="preset-tag tag-pass">Preset C · 100/100 PASS</span>
+            <span class="preset-title">Art. 29 Compliant Zero-Egress Contract</span>
+            <span class="preset-meta">€0.00/GB Egress · 30d Notice · 15d Transition · 45d Retrieval · JSON-LD/Parquet/CSV</span>
+          </button>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="panel">
+            <h3>Contract &amp; Cloud Egress Parameters</h3>
+            <form id="audit-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="f-contract-id">Contract / Account ID</label>
+                <input id="f-contract-id" name="contractId" type="text" required>
+              </div>
+              <div class="field">
+                <label for="f-audit-date">Audit / Switching Date (YYYY-MM-DD)</label>
+                <input id="f-audit-date" name="auditDate" type="text" required>
+              </div>
+              <div class="field">
+                <label for="f-customer-name">EU Customer Legal Entity</label>
+                <input id="f-customer-name" name="customerName" type="text" required>
+              </div>
+              <div class="field">
+                <label for="f-customer-country">EU Member State</label>
+                <input id="f-customer-country" name="customerEntityCountry" type="text" maxlength="16">
+              </div>
+              <div class="field">
+                <label for="f-provider-name">Source Cloud / SaaS Provider</label>
+                <input id="f-provider-name" name="providerName" type="text" required>
+              </div>
+              <div class="field">
+                <label for="f-provider-type">Service Model</label>
+                <select id="f-provider-type" name="providerType">
+                  <option value="IaaS">IaaS (Compute / Storage / Network)</option>
+                  <option value="PaaS">PaaS (Managed DB / Platform)</option>
+                  <option value="SaaS">SaaS (B2B Cloud Application)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-service-region">Cloud Region</label>
+                <input id="f-service-region" name="serviceRegion" type="text">
+              </div>
+              <div class="field">
+                <label for="f-currency">Billing Currency</label>
+                <select id="f-currency" name="currency">
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-egress-tb">Egress Volume (TB, 1 TB = 1,000 GB)</label>
+                <input id="f-egress-tb" name="egressVolumeTb" type="text" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="f-egress-rate">Egress Rate per GB (EUR/USD)</label>
+                <input id="f-egress-rate" name="egressRatePerGb" type="text" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="f-flat-fee">Flat Switching / Export Admin Fee</label>
+                <input id="f-flat-fee" name="flatSwitchingFee" type="text" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="f-direct-cost">Disclosed Direct Cost (Pre-2027-01-12)</label>
+                <input id="f-direct-cost" name="disclosedDirectCost" type="text" inputmode="decimal">
+              </div>
+              <div class="field">
+                <label for="f-notice-days">Notice Period (days · Art. 25(2)(d) max 60)</label>
+                <input id="f-notice-days" name="noticePeriodDays" type="number" min="0" max="3650">
+              </div>
+              <div class="field">
+                <label for="f-transition-days">Transition Period (days · Art. 25(2)(a) max 30)</label>
+                <input id="f-transition-days" name="transitionPeriodDays" type="number" min="0" max="3650">
+              </div>
+              <div class="field">
+                <label for="f-retrieval-days">Retrieval Window (days · Art. 25(2)(g) min 30)</label>
+                <input id="f-retrieval-days" name="dataRetrievalPeriodDays" type="number" min="0" max="3650">
+              </div>
+              <div class="field">
+                <label for="f-early-term">Early Termination Penalty (Art. 29(6) separate)</label>
+                <input id="f-early-term" name="earlyTerminationPenalty" type="text" inputmode="decimal">
+              </div>
+              <div class="field field-full">
+                <label for="f-open-formats">Declared Export Formats (comma-separated · Art. 30)</label>
+                <input id="f-open-formats" name="openExportFormats" type="text">
+              </div>
+              <div class="field">
+                <label for="f-destination">Destination Provider</label>
+                <input id="f-destination" name="destinationProviderName" type="text">
+              </div>
+              <div class="field">
+                <label for="f-signatory">Authorized Signatory</label>
+                <input id="f-signatory" name="authorizedSignatory" type="text">
+              </div>
+              <div class="field field-full">
+                <label for="f-notes">Auditor / Legal Notes</label>
+                <textarea id="f-notes" name="notes"></textarea>
+              </div>
+
+              <div class="checks-group">
+                <label class="checkbox-row">
+                  <input id="f-open-interfaces" type="checkbox">
+                  <span>Open Export Interfaces (Art. 30(2))</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="f-erasure-guarantee" type="checkbox">
+                  <span>Full Erasure Guarantee (Art. 25(2)(h))</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="f-switching-register" type="checkbox">
+                  <span>Online Switching Register (Art. 26/28)</span>
+                </label>
+                <label class="checkbox-row">
+                  <input id="f-fee-transparency" type="checkbox">
+                  <span>Direct Cost Published (Art. 29(4))</span>
+                </label>
+              </div>
+
+              <div id="form-error" class="form-error is-hidden" role="alert"></div>
+
+              <div class="form-actions">
+                <button type="submit" id="btn-run-audit" class="btn btn-primary">Run EU Data Act Audit</button>
+                <button type="button" id="btn-reset-preset" class="btn btn-secondary">Reset Active Preset</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel" aria-live="polite">
+            <div class="status-banner status-fail" id="status-banner">
+              <div>
+                <span class="status-pill pill-fail" id="status-pill">ART29_VIOLATION</span>
+                <div class="kpi-sub mono" id="status-regime-text">2027-01-12 · POST_ART29_ZERO_FEE_BAN</div>
+              </div>
+              <div class="kpi-sub mono" id="audit-sha-display">Audit SHA-256: —</div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Compliance Score</div>
+                <div class="kpi-value tabular" id="kpi-score">0 / 100</div>
+                <div class="kpi-sub" id="kpi-score-sub">—</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Reclaimable Art. 29 Waiver</div>
+                <div class="kpi-value tabular" id="kpi-reclaim">€0.00</div>
+                <div class="kpi-sub mono" id="kpi-reclaim-sub">—</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Post-12 Jan 2027 Waiver</div>
+                <div class="kpi-value tabular" id="kpi-post-ban">€0.00</div>
+                <div class="kpi-sub" id="kpi-post-ban-sub">—</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Audited Egress Volume</div>
+                <div class="kpi-value tabular" id="kpi-volume">0 TB</div>
+                <div class="kpi-sub mono" id="kpi-volume-sub">—</div>
+              </div>
+            </div>
+
+            <div class="download-bar">
+              <button type="button" id="btn-download-notice" class="btn btn-primary btn-sm">Download Switching Notice (.md)</button>
+              <button type="button" id="btn-download-json" class="btn btn-secondary btn-sm">Download Audit Report (.json)</button>
+              <button type="button" id="btn-download-html" class="btn btn-secondary btn-sm">Download Printable Report (.html)</button>
+            </div>
+
+            <h3>Chapter VI Control Matrix (Art. 23, 25, 26, 28, 29, 30)</h3>
+            <div class="table-scroll">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th>Result</th>
+                    <th>Article</th>
+                    <th>Control</th>
+                    <th>Score</th>
+                    <th>Observation</th>
+                  </tr>
+                </thead>
+                <tbody id="checks-tbody"></tbody>
+              </table>
+            </div>
+
+            <h3>Violations &amp; Remediation</h3>
+            <div id="findings-container" class="findings-list"></div>
+
+            <h3>Live Export Preview</h3>
+            <div class="preview-tabs" role="tablist" aria-label="Document Preview Mode">
+              <button type="button" class="tab-btn is-active" data-preview-tab="notice">Formal Switching Notice (.md)</button>
+              <button type="button" class="tab-btn" data-preview-tab="manifest">Portability Manifest (.json)</button>
+              <button type="button" class="tab-btn" data-preview-tab="report">Full Audit JSON</button>
+            </div>
+            <pre id="preview-box" class="preview-box"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cli-mcp">
+      <div class="container">
+        <div class="section-header">
+          <h2>Zero-Dependency CLI, Native MCP Server &amp; n8n FinOps Automation</h2>
+          <p>
+            Run the exact same TypeScript / Node 24 BigInt engine in CI/CD procurement gates, Claude/Cursor AI legal-ops agents, and monthly n8n billing audits.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <h3>1. CI/CD CLI Verifier</h3>
+            <p class="price-sub">Deterministic exit codes: <code>0</code> COMPLIANT · <code>2</code> ART29-VIOLATION · <code>1</code> ERROR.</p>
+            <pre class="preview-box">node src/cli.ts audit fixtures/preset-hyperscaler-lockin.json --date 2027-01-12 --format notice --out notice.md</pre>
+          </article>
+
+          <article class="card">
+            <h3>2. Native MCP Server (stdio)</h3>
+            <p class="price-sub">JSON-RPC 2.0 NDJSON &amp; Content-Length framing exposing 3 EU Data Act tools:</p>
+            <ul class="feature-list">
+              <li><code>dataexit_audit_contract</code></li>
+              <li><code>dataexit_calculate_egress_savings</code></li>
+              <li><code>dataexit_generate_switching_notice</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>3. n8n Monthly Egress Auditor</h3>
+            <p class="price-sub">Import <code>workflows/n8n-dataexit-audit-workflow.json</code> directly into n8n:</p>
+            <ul class="feature-list">
+              <li>Monthly Schedule + POST Webhook trigger</li>
+              <li>Exact BigInt cent math inside standard Code node</li>
+              <li>Auto-generates Art. 25/29 fee-waiver notice on HTTP 422</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="licensing">
+      <div class="container">
+        <div class="section-header">
+          <h2>Transparent Open Core + Commercial Compliance Kits</h2>
+          <p>
+            MIT Open Core covers single-contract verification &amp; browser workbench forever. Commercial Kits are billed via Polar.sh (Merchant of Record) with a 14-day money-back guarantee.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <span class="preset-tag tag-pass">Open Core</span>
+            <h3>MIT Core &amp; Workbench</h3>
+            <div class="price-tag">$0 <span class="price-sub">MIT License</span></div>
+            <ul class="feature-list">
+              <li>BigInt cent-exact Art. 29 egress engine</li>
+              <li>Browser workbench + Switching Notice exporter</li>
+              <li>CLI verifier + Native MCP stdio server</li>
+              <li>n8n monthly egress audit workflow JSON</li>
+            </ul>
+            <a class="btn btn-secondary" href="#workbench">Use Free Workbench</a>
+          </article>
+
+          <article class="card card-featured">
+            <span class="preset-tag tag-high">Commercial · Polar.sh MoR</span>
+            <h3>DataExit Solo SaaS Kit</h3>
+            <div class="price-tag">$79 <span class="price-sub">one-time USD</span></div>
+            <ul class="feature-list">
+              <li>Drop-in Postgres / SQLite / S3 tenant portable exporter</li>
+              <li>Cryptographic SHA-256 Erasure Attestation Receipt kit</li>
+              <li>Procurement-ready Switching Technical Register templates</li>
+              <li>14-day money-back guarantee via Polar.sh MoR</li>
+            </ul>
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Request Commercial Kit</a>
+          </article>
+
+          <article class="card">
+            <span class="preset-tag tag-crit">Agency &amp; Enterprise</span>
+            <h3>DataExit Enterprise Kit</h3>
+            <div class="price-tag">$199 <span class="price-sub">one-time USD</span></div>
+            <ul class="feature-list">
+              <li>Multi-tenant agency &amp; enterprise organization license</li>
+              <li>Multi-cloud AWS/Azure/GCP CUR billing line adapters</li>
+              <li>Boardroom printable HTML + CI/CD procurement gate pack</li>
+              <li>Priority engineering onboarding via VeriStack Studio</li>
+            </ul>
+            <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Contact VeriStack Studio</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-copy">
+            <h2>Need Fixed-Price EU Data Act Art. 29 / Portability Implementation Before 12 January 2027?</h2>
+            <p>
+              VeriStack Studio delivers fixed-price B2B compliance engineering: zero-egress cloud migration manifests, automated tenant JSON-LD/Parquet exporters,
+              and cryptographic erasure pipelines with 14-day bug-fix warranty.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">Explore VeriStack Studio Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>DataExit Kit</strong> · VeriStack Studio (ngrey9-studio) · 100% Client-Side EU Data Act Art. 29 Toolkit</div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="https://github.com/NGrey9/dataexit-eu-act" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ngrey9.github.io/veristack-studio/#services" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
