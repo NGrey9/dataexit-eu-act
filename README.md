@@ -1,5 +1,7 @@
 # DataExit Kit — EU Data Act Article 29 Cloud Switching & Zero-Egress Compliance Toolkit
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngrey9-dataexit-eu-act-b48ced2f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngrey9-dataexit-eu-act-b48ced2f)
+
 > **Statutory Deadline: `12 January 2027` (`2027-01-12`)** — Under **Regulation (EU) 2023/2854 (EU Data Act), Article 29(1)**, cloud and B2B SaaS providers serving European Union customers are **strictly prohibited from charging switching fees or data egress fees (`0%` allowed)**.
 
 - **Repository:** [https://github.com/NGrey9/dataexit-eu-act](https://github.com/NGrey9/dataexit-eu-act)
