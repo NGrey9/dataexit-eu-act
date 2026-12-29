@@ -14,7 +14,7 @@ import {
 } from './core/data-act-engine.ts';
 
 const SERVER_NAME = 'dataexit-eu-act';
-const SERVER_VERSION = '1.0.0';
+const SERVER_VERSION = '1.0.1';
 const PROTOCOL_VERSION = '2025-03-26';
 
 const JSON_RPC_ERRORS = {
@@ -50,6 +50,13 @@ export const MCP_TOOLS = [
     name: 'dataexit_audit_contract',
     description:
       'Audit a Cloud or B2B SaaS contract & egress billing inventory against EU Data Act (Regulation (EU) 2023/2854 Art. 23, 25, 26, 28, 29, 30) using BigInt cent-exact math. Returns compliance score, statutory violations, reclaimable fee waiver, and SHA-256 Data Portability Manifest.',
+    annotations: {
+      title: 'Audit Cloud/SaaS Contract for EU Data Act Art. 29',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       required: ['contract'],
@@ -98,6 +105,13 @@ export const MCP_TOOLS = [
     name: 'dataexit_calculate_egress_savings',
     description:
       'Calculate exact BigInt cent-precision cloud egress & switching fee savings under EU Data Act Article 29, comparing transitional direct-cost cap (<= 2027-01-11) vs complete 0% ban (>= 2027-01-12).',
+    annotations: {
+      title: 'Calculate BigInt EU Data Act Egress Waiver Savings',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       required: ['egressRatePerGb'],
@@ -117,6 +131,13 @@ export const MCP_TOOLS = [
     name: 'dataexit_generate_switching_notice',
     description:
       'Generate an EU Data Act Art. 25 & Art. 29 Formal Switching Notice & Fee-Waiver Letter (Markdown or JSON) plus SHA-256 Data Portability Manifest.',
+    annotations: {
+      title: 'Generate EU Data Act Art. 25/29 Switching Notice',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
     inputSchema: {
       type: 'object',
       required: ['contract'],

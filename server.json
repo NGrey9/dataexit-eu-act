@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NGrey9/dataexit-eu-act",
+  "title": "DataExit Kit",
+  "description": "EU Data Act Art. 29 cloud switching & egress-fee BigInt auditor and switching notice MCP server.",
+  "version": "1.0.1",
+  "websiteUrl": "https://ngrey9.github.io/dataexit-eu-act/",
+  "repository": {
+    "url": "https://github.com/NGrey9/dataexit-eu-act",
+    "source": "github",
+    "id": "1512457728"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ngrey9/dataexit-eu-act:v1.0.1",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
