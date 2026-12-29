@@ -221,14 +221,15 @@ test('docs/ enforces Strict CSP, zero XSS sinks/inline styles/handlers/CDNs, sub
     'docs/index.html missing VeriStack Studio #services CTA',
   );
 
-  // Verify exact 2 live Polar.sh checkout links & zero commercial pro-pack/ leakage
+  // Verify exact 3 live Polar.sh checkout links & zero commercial pro-pack/ leakage
   assert.ok(!fs.existsSync(path.join(ROOT, 'pro-pack')), 'Commercial pro-pack/ must not exist in public MIT repo');
   const expectedPolarLinks = new Set([
+    'https://buy.polar.sh/polar_cl_RVO7fN4waq024PEGisT6WznCNQ334u5aE7qwk3HGJdU',
     'https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5',
     'https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK',
   ]);
   const indexPolarLinks = [...indexHtml.matchAll(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g)].map((m) => m[0]);
-  assert.equal(indexPolarLinks.length, 2, `Expected exactly 2 Polar.sh checkout links in docs/index.html, got ${indexPolarLinks.length}`);
+  assert.equal(indexPolarLinks.length, 3, `Expected exactly 3 Polar.sh checkout links in docs/index.html, got ${indexPolarLinks.length}`);
   assert.deepEqual(new Set(indexPolarLinks), expectedPolarLinks, 'Polar.sh checkout links in docs/index.html mismatch');
   const readmeMd = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   for (const polarUrl of expectedPolarLinks) {

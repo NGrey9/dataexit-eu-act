@@ -749,6 +749,12 @@ code {
   gap: 1rem;
 }
 
+.cards-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
 .card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
@@ -877,6 +883,9 @@ code {
   .cards-3 {
     grid-template-columns: 1fr;
   }
+  .cards-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .trust-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -908,7 +917,8 @@ code {
   .form-grid,
   .checks-group,
   .kpi-grid,
-  .trust-strip {
+  .trust-strip,
+  .cards-4 {
     grid-template-columns: 1fr;
   }
   .panel,
