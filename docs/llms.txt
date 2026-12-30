@@ -1,0 +1,54 @@
+# DataExit Kit v1.0.1
+
+> Local-first, zero-dependency EU Data Act (Regulation (EU) 2023/2854 Art. 23, 25, 26, 28, 29, 30 & 31) cloud switching & data egress fee auditor with `BigInt` cent-exact waiver math, Formal Art. 25/29 Switching Notice generator, SHA-256 Data Portability Manifests, direct-import n8n workflow, native `stdio` MCP server, and Strict-CSP offline browser workbench.
+
+## Canonical Links & Distribution
+
+- [Offline Strict-CSP Workbench](https://ngrey9.github.io/dataexit-eu-act/): 100% client-side EU Data Act Art. 23–30 FinOps & legal workbench (`connect-src 'none'`, 0 telemetry, 0 uploads)
+- [MIT Open-Source Repository](https://github.com/NGrey9/dataexit-eu-act): Zero runtime or dev dependencies (`Node.js >= 24`, Release `v1.0.1`: `https://github.com/NGrey9/dataexit-eu-act/releases/tag/v1.0.1`)
+- **Official MCP Registry Namespace:** `io.github.NGrey9/dataexit-eu-act`
+- **Public GHCR OCI Image:** `ghcr.io/ngrey9/dataexit-eu-act:v1.0.1` (non-root Alpine container, default `stdio` MCP transport)
+- **MCP `stdio` Tools:** `dataexit_audit_contract`, `dataexit_calculate_egress_savings`, `dataexit_generate_switching_notice`
+- [Privacy Policy](https://ngrey9.github.io/dataexit-eu-act/privacy.html) · [Terms of Service](https://ngrey9.github.io/dataexit-eu-act/terms.html) · [14-Day Refund Policy](https://ngrey9.github.io/dataexit-eu-act/refund.html)
+
+## CLI & Air-Gapped Container Commands
+
+```bash
+# 1. Audit Legacy Hyperscaler Lock-In (120 TB @ EUR 0.09/GB post-2027-01-12 -> exit 2 ART29_VIOLATION)
+node src/cli.ts audit fixtures/preset-hyperscaler-lockin.json --date 2027-01-12 --format json
+
+# 2. Generate Formal EU Data Act Art. 25/29 Switching & Fee-Waiver Notice (.md)
+node src/cli.ts audit fixtures/preset-hyperscaler-lockin.json --date 2027-01-12 --format notice --out switching-notice.md
+
+# 3. Audit Art. 29 Compliant Zero-Egress Contract (100/100 PASS -> exit 0)
+node src/cli.ts audit fixtures/preset-art29-compliant.json --date 2027-01-12 --format json
+
+# 4. Run native stdio MCP server locally or air-gapped via GHCR OCI
+node src/mcp-server.ts
+docker run -i --rm --network none ghcr.io/ngrey9/dataexit-eu-act:v1.0.1
+```
+
+## Empirical Verification & Statutory Scope
+
+- **Statutory Deadline:** `12 January 2027` (`2027-01-12`) — Regulation (EU) 2023/2854 Art. 29(1) enforces a `0%` switching & data egress fee ban; transitional reduced-cost cap applies through `2027-01-11`.
+- **Runtime Dependencies:** `0` (`"dependencies": {}`, `"devDependencies": {}`; pure Node.js `>= 24` TypeScript + `BigInt` cent arithmetic).
+- **Verified Fixture (`fixtures/preset-hyperscaler-lockin.json`):** `120 TB @ €0.09/GB` (`120,000 GB`) computes exact `BigInt` `1080000` cents (`€10,800.00` reclaimable Art. 29 waiver, `15/100`, `ART29_VIOLATION`, exit code `2`), vs `€9,600.00` on `2027-01-11` transitional boundary; `fixtures/preset-art29-compliant.json` scores `100/100` (`COMPLIANT`, exit code `0`).
+- **Automated Verification:** Unit, CLI E2E, stdio MCP E2E (NDJSON + Content-Length), n8n workflow DAG, browser VM parity & Strict-CSP hygiene tests (`npm run test:unit`) + Playwright Chromium subpath audit (`1440×900` & `390×844`, `0px` overflow, `XSS=None`).
+
+## Commercial Pro Packs (Polar.sh Merchant of Record · USD · 14-Day Refund)
+
+MIT Open Core stays `$0` forever. Optional commercial Kits (instant License Key + reproducible SHA-256 verified `dataexit-kit-pro-v1.0.0.zip`, `88,415 B`, SHA-256 `4c83e8f053d64eb53b7948679ff4556443d05696266b9fe9dab3e319818de192` via [Polar.sh Customer Portal](https://polar.sh/ngrey9-studio/portal)):
+
+- **DataExit Starter EU Data Act Pack (`$19` one-time · `DATAEXIT-STARTER-`, 3 activations):** `https://buy.polar.sh/polar_cl_RVO7fN4waq024PEGisT6WznCNQ334u5aE7qwk3HGJdU`
+- **DataExit Solo EU Data Act Kit (`$79` one-time):** `https://buy.polar.sh/polar_cl_vV6KFNoYWvdGcXVqilNfCjnJLKrsZ8iwToqFd4Xbio5`
+- **DataExit Enterprise FinOps (`$199` one-time · unlimited internal seats):** `https://buy.polar.sh/polar_cl_OsI3n70CNoIne0ShKTEuTAY51c4GJRxbO7FWF4e6LQK`
+- **VeriStack MCP Security + FinOps All-in-One Bundle (`$49` one-time · Save `$48`):** `https://buy.polar.sh/polar_cl_TrhWQPsqLPKw417NECe9P3SpXUyCEUv7LlsAE1LO8fC` (BurnClamp Team `$39` + PinFence SecOps `$39` + DataExit Starter `$19`, 6 instant Polar.sh benefits)
+
+## VeriStack Studio — 8 Active Official MCP Registry Servers
+
+- [VeriStack Studio Catalog](https://ngrey9.github.io/veristack-studio/): Full catalog of 8 Official MCP Registry servers, 14 local-first commercial kits & `.well-known/ai-catalog.json`
+- [BurnClamp ($9–$39)](https://ngrey9.github.io/burnclamp/) (`io.github.NGrey9/burnclamp`): Local AI Agent & MCP FinOps Circuit-Breaker & Bloat X-Ray
+- [PinFence ($9–$39)](https://ngrey9.github.io/pinfence/) (`io.github.NGrey9/pinfence`): MCP Tool-Poisoning Scanner, `O(n)` Tag-Block Unicode Decoder & SHA-256 `mcp.lock.json`
+- [HookGuard ($9–$39)](https://ngrey9.github.io/hookguard/) (`io.github.NGrey9/hookguard`): 7-Scheme RFC 4231 HMAC Webhook Verifier & Loopback Chaos Runner
+- [RowFence ($9–$39)](https://ngrey9.github.io/rowfence/) (`io.github.NGrey9/rowfence`): 12-Rule PostgreSQL & Supabase RLS Auditor, 4×4 Tenant Matrix & pgTAP Generator
+- [BugSnap MCP](https://ngrey9.github.io/bugsnap-mcp/) (`io.github.NGrey9/bugsnap-mcp`) · [CertCliff 2027](https://ngrey9.github.io/certcliff-2027/) (`io.github.NGrey9/certcliff-2027`) · [AnchorPulse](https://ngrey9.github.io/anchorpulse/) (`io.github.NGrey9/anchorpulse`)

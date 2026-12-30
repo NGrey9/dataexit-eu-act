@@ -874,6 +874,126 @@ code {
   gap: 1rem;
 }
 
+.suite-strip {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.suite-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.suite-title {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.suite-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 0.5rem;
+}
+
+.suite-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.suite-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.suite-pill-link:hover {
+  border-color: var(--accent-teal);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.suite-pill-bundle {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: var(--accent-amber-soft);
+  color: #fde68a;
+}
+
+.suite-pill-bundle:hover {
+  color: #fef3c7;
+  border-color: var(--accent-amber);
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.suite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.suite-card:hover {
+  border-color: var(--accent-teal);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.suite-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.suite-card-name {
+  font-weight: 700;
+  font-size: 0.83rem;
+  color: var(--text-primary);
+}
+
+.suite-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-teal);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.suite-card-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1020px) {
   .workbench-grid {
@@ -883,7 +1003,8 @@ code {
   .cards-3 {
     grid-template-columns: 1fr;
   }
-  .cards-4 {
+  .cards-4,
+  .suite-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .trust-strip {
@@ -918,8 +1039,14 @@ code {
   .checks-group,
   .kpi-grid,
   .trust-strip,
-  .cards-4 {
+  .cards-4,
+  .suite-grid {
     grid-template-columns: 1fr;
+  }
+  .suite-sub {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.15rem;
   }
   .panel,
   .legal-card,
